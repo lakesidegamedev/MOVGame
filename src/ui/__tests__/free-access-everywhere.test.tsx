@@ -58,6 +58,7 @@ async function setFree(mode: "on" | "off" | "error") {
 const buttonsWith = (label: string) => [...container.querySelectorAll("button")].filter((b) => b.textContent?.includes(label));
 
 beforeEach(() => {
+  vi.setSystemTime(new Date("2026-11-21T22:00:00.000Z"));
   hoisted.catalog.value = catalog;
   useAuthStore.setState({ user: null, unlocked: { scenarioIds: [], packIds: [] }, purchases: [], modal: null, serverDown: false });
   useStoreNav.setState({ open: true, focus: {}, resume: null });
@@ -66,6 +67,7 @@ afterEach(() => {
   act(() => root.unmount());
   container.remove();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("landing page", () => {
