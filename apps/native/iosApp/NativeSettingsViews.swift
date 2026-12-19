@@ -40,17 +40,28 @@ struct NativeSettingsView: View {
     var body: some View {
         Form {
             Section("Audio") {
-                Toggle("Sound effects", isOn: $settings.soundOn).onChange(of: settings.soundOn) { on in if on { settings.play("pollUp") } }
-                Slider(value: $settings.volume, in: 0...1).disabled(!settings.soundOn).accessibilityLabel("Sound volume")
-                Text("Volume: \(Int(settings.volume * 100))%")
+                Toggle("Sound effects", isOn: $settings.soundOn)
+                    .tint(CampaignStyle.coral)
+                    .onChange(of: settings.soundOn) { on in if on { settings.play("pollUp") } }
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text("Volume")
+                        Spacer()
+                        Text("\(Int(settings.volume * 100))%").font(.caption.monospacedDigit()).foregroundStyle(CampaignStyle.muted)
+                    }
+                    Slider(value: $settings.volume, in: 0...1)
+                        .tint(CampaignStyle.coral)
+                        .disabled(!settings.soundOn)
+                        .accessibilityLabel("Sound volume")
+                }
                 Button("Preview sound") { settings.play("turnAdvance") }.disabled(!settings.soundOn)
             }
             Section("Motion") {
-                Toggle("Reduce motion", isOn: $settings.reducedMotion)
+                Toggle("Reduce motion", isOn: $settings.reducedMotion).tint(CampaignStyle.coral)
                 Text("Election night uses instant results when this or your device's Reduce Motion setting is on.").font(.caption)
             }
             Section("Hardware keyboard") {
-                Toggle("Keyboard shortcuts", isOn: $settings.hotkeysOn)
+                Toggle("Keyboard shortcuts", isOn: $settings.hotkeysOn).tint(CampaignStyle.coral)
                 Text("Enter or Space ends the week, with confirmation if no moves are queued. 1 through 9 selects a move. Escape closes a recap or selection. ? opens Settings. Shortcuts pause while typing or resolving an event.").font(.caption)
             }
             Section("Learn the game") {

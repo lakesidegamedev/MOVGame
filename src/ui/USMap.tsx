@@ -3,7 +3,7 @@ import { useGameStore } from "@store/gameStore";
 import { GRID, SPLIT_UNITS, GRID_COLS, GRID_ROWS } from "@content/mapLayout";
 import { STATE_PATHS } from "@content/statePaths";
 import { tallyContest, computeResult, type CandidateId, type GameState } from "@engine/index";
-import { shareToColor } from "./colors";
+import { shareToColor, textOn, leanLabel } from "./colors";
 import { MapPin } from "lucide-react";
 
 // Where each candidate currently is on the map. The player's marker reflects a
@@ -64,22 +64,25 @@ function GeoState({ id, game, onClick, selected }: { id: string; game: GameState
   // drawn for geography only, inert and unlabeled.
   if (!st) return <path d={path} fill="var(--navy-700)" stroke="#1a2744" strokeWidth={0.5} opacity={0.5} aria-hidden="true" pointerEvents="none" />;
   const share = contestShare(game, id);
+  const label = `${st.name}, ${st.electoralVotes} EV · ${leanLabel(share)}`;
 
   return (
     <g
       onClick={onClick}
       style={{ cursor: "pointer" }}
-      className={selected ? "geo-selected" : ""}
+      className={`geo-state${selected ? " geo-selected" : ""}${st.battleground ? " geo-bg" : ""}`}
       role="button"
       tabIndex={0}
-      aria-label={`${id}${selected ? ", selected" : ""}`}
+      aria-label={`${label}${st.battleground ? ", battleground" : ""}${selected ? ", selected" : ""}`}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}
     >
+      <title>{`${label}${st.battleground ? " (battleground)" : ""}`}</title>
       <path
         d={path}
         fill={shareToColor(share)}
-        stroke={selected ? "var(--gold)" : "#1a2744"}
-        strokeWidth={selected ? 2 : 0.5}
+        stroke={selected ? "var(--warning)" : st.battleground ? "rgba(245, 185, 66, 0.85)" : "#101a27"}
+        strokeWidth={selected ? 2.6 : st.battleground ? 1.6 : 0.75}
+        strokeLinejoin="round"
       />
     </g>
   );
@@ -91,17 +94,19 @@ function Tile({ id, game, size }: { id: string; game: GameState; size?: number }
   const st = game.states.find((s) => s.id === id);
   if (!st) return null;
   const share = contestShare(game, id);
+  const fill = shareToColor(share);
+  const lightFill = textOn(fill) === "#0a0f14";
   return (
     <div
-      className={`tile${selected ? " selected" : ""}${st.battleground ? " bg" : ""}`}
-      style={{ background: shareToColor(share), width: size }}
+      className={`tile${selected ? " selected" : ""}${st.battleground ? " bg" : ""}${lightFill ? " light-fill" : " dark-fill"}`}
+      style={{ background: fill, width: size }}
       onClick={() => select(id)}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); } }}
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`${st.name}, ${st.electoralVotes} electoral votes${st.battleground ? ", battleground" : ""}`}
-      title={`${st.name} · ${st.electoralVotes} EV`}
+      aria-label={`${st.name}, ${st.electoralVotes} electoral votes, ${leanLabel(share)}${st.battleground ? ", battleground" : ""}`}
+      title={`${st.name} · ${st.electoralVotes} EV · ${leanLabel(share)}`}
     >
       <span>{st.abbr}</span>
       <span className="ev">{st.electoralVotes}</span>
@@ -111,13 +116,13 @@ function Tile({ id, game, size }: { id: string; game: GameState; size?: number }
 
 export function USMap() {
   const game = useGameStore((s) => s.game)!;
-  const [mode, setMode] = useState<"geo" | "square">("square");
+  const [mode, setMode] = useState<"geo" | "square">("geo");
   const select = useGameStore((s) => s.selectState);
   const selectedId = useGameStore((s) => s.selectedStateId);
   const mapToggle = (
-    <div className="map-mode-toggle" role="group" aria-label="Map view">
-      <button aria-pressed={mode === "square"} onClick={() => setMode("square")}>EV tiles</button>
+    <div className="segmented" role="group" aria-label="Map view">
       <button aria-pressed={mode === "geo"} onClick={() => setMode("geo")}>Geographic</button>
+      <button aria-pressed={mode === "square"} onClick={() => setMode("square")}>EV tiles</button>
     </div>
   );
 

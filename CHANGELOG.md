@@ -65,6 +65,10 @@ Every pull request that changes the game, the apps, content or tooling adds its 
 
 ### Changed
 
+- The web, desktop, iPhone, iPad, and Android games now open on the geographic electoral map by default, with the EV/seat tile view kept as a toggle. Android now renders the shared U.S. state outlines natively offline.
+- On the web game's U.S. map, geographic states highlight battlegrounds and brighten on hover with lean tooltips, and square EV tiles switch automatically between dark and light text based on fill brightness for readability. The scoreboard tossup label and compact phone campaign header no longer clip or crowd the top of the screen.
+- On iPhone and iPad, the Daily Challenge briefing hides the raw editable seed and presents a clear daily card with a "Start today's race" button; Undo week uses a styled button across U.S. and World modes; Settings places the volume percentage beside the slider and tints controls with the game accent; Analysis, Replay, and Saved campaigns drop duplicate in-page titles; and end-of-game regional totals use singular/plural unit wording.
+- Native Lakeside sign-in now passes `brand=mov` to the broker and replaces the game-specific Google sign-in fallback wording with neutral Lakeside account copy.
 - Three Indian parties, the Samajwadi Party, the Biju Janata Dal and the YSR Congress Party, show
   their colour instead of a logo: the copies of their logos on Wikimedia Commons do not carry a
   licence we can rely on.

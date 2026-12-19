@@ -11,7 +11,6 @@ struct CampaignAnalysisView: View {
         ScrollView {
             if let document = timeline ? session.replayDocument(turn: selectedRegion) : session.analysis(regionId: selectedRegion) {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(timeline ? "CAMPAIGN REPLAY AND REPORT" : "CAMPAIGN ANALYSIS").font(.title2.bold()).foregroundStyle(CampaignStyle.gold)
                     ForEach(document.charts, id: \.id) { chart in
                         NativeTrendCard(chart: chart)
                     }
