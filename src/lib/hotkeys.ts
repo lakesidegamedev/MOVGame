@@ -10,6 +10,10 @@ export interface HotkeyHandlers {
   onPickAction?: (index: number) => void;
   /** ?: toggle the shortcut help overlay. */
   onHelp?: () => void;
+  /** Cmd/Ctrl+Z: undo the last queued action or week. */
+  onUndo?: () => void;
+  /** b: jump to the next closest battleground state. */
+  onNextBattleground?: () => void;
 }
 
 function isTypingTarget(el: EventTarget | null): boolean {
@@ -31,6 +35,10 @@ export function useHotkeys(handlers: HotkeyHandlers): void {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (isTypingTarget(e.target)) return;
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && (e.key === "z" || e.key === "Z")) {
+        if (handlers.onUndo) { e.preventDefault(); handlers.onUndo(); }
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === "Escape") {
@@ -45,6 +53,10 @@ export function useHotkeys(handlers: HotkeyHandlers): void {
         if (handlers.onHelp) { e.preventDefault(); handlers.onHelp(); }
         return;
       }
+      if (e.key === "b" || e.key === "B") {
+        if (handlers.onNextBattleground) { e.preventDefault(); handlers.onNextBattleground(); }
+        return;
+      }
       if (/^[1-9]$/.test(e.key)) {
         if (handlers.onPickAction) { e.preventDefault(); handlers.onPickAction(Number(e.key) - 1); }
         return;
@@ -54,5 +66,5 @@ export function useHotkeys(handlers: HotkeyHandlers): void {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hotkeysOn, handlers.onEndTurn, handlers.onEscape, handlers.onPickAction, handlers.onHelp]);
+  }, [hotkeysOn, handlers.onEndTurn, handlers.onEscape, handlers.onPickAction, handlers.onHelp, handlers.onUndo, handlers.onNextBattleground]);
 }

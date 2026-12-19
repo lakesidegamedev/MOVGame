@@ -326,6 +326,7 @@
   transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
 .plan-bonus strong { color: inherit; font-variant-numeric: tabular-nums; }
 .plan-bonus.active { color: var(--positive); border-color: var(--positive-edge); background: var(--positive-soft); }
+.plan-bonus.primed { color: var(--warning); border-color: var(--warning-edge); background: var(--warning-soft); }
 
 .queue { display: flex; flex-direction: column; gap: var(--space-1-5); }
 .qitem { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); font-size: var(--fs-sm);

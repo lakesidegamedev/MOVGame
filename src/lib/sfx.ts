@@ -50,6 +50,8 @@ function playTones(tones: Tone[]): void {
 
 export const sfx = {
   turnAdvance(): void { playTones(SOUND_CUES.turnAdvance); },
+  queueAdd(): void { playTones(SOUND_CUES.queueAdd); },
+  comboBonus(): void { playTones(SOUND_CUES.comboBonus); },
   pollUp(): void { playTones(SOUND_CUES.pollUp); },
   pollDown(): void { playTones(SOUND_CUES.pollDown); },
   eventPopup(): void { playTones(SOUND_CUES.eventPopup); },

@@ -5,6 +5,8 @@ import type { ActionType, AdMode, CampaignAction, IssueId } from "@engine/index"
 import { liveIssueIds } from "@content/issues";
 import { money } from "./format";
 import { PlanBonusStrip } from "./PlanBonusStrip";
+import { activePlanBonusIds } from "@engine/planBonuses";
+import { sfx } from "@lib/sfx";
 import { actionCashCost, canQueueAction, plannedCashCost } from "@engine/actionBudget";
 import { estimatedFundraise } from "@engine/actions";
 import {
@@ -134,7 +136,11 @@ export function ActionPanel() {
   const addToDay = (d: number) => {
     const action = { ...buildAction(), day: d };
     if (!canQueueAction(game, action)) return;
+    const before = activePlanBonusIds(game.queuedActions).size;
     queueAction(action);
+    const after = activePlanBonusIds([...game.queuedActions, action]).size;
+    if (after > before) sfx.comboBonus();
+    else sfx.queueAdd();
   };
 
   const evPreview = preview?.ev.dem ?? 0;

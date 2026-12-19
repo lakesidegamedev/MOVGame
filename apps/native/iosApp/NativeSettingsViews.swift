@@ -1,5 +1,6 @@
 import SwiftUI
 import AVFoundation
+import UIKit
 import shared
 
 @MainActor
@@ -19,6 +20,12 @@ final class NativePreferences: ObservableObject {
         reducedMotion = prefs.bool(forKey: "mov_reduce_motion")
     }
     func play(_ cue: String) {
+        if !reducedMotion && !UIAccessibility.isReduceMotionEnabled {
+            if cue == "win" { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+            else if cue == "lose" { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+            else if cue == "turnAdvance" { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+            else if cue == "queueAdd" { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+        }
         guard soundOn, volume > 0,
               let data = Data(base64Encoded: NativeSound.companion.wavBase64(cue: cue, volume: volume)),
               let player = try? AVAudioPlayer(data: data) else { return }

@@ -14,6 +14,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.lakesidegames.electioneer.engine.CandidateId
@@ -30,6 +32,7 @@ fun GameScreen(session: GameSession) {
     val eventResult by session.eventResult.collectAsState()
     val recap by session.recap.collectAsState()
     val g = game.state ?: return
+    val haptics = LocalHapticFeedback.current
     // Older elections have smaller colleges (531 votes, 266 to win in 1932).
     val college = remember(g.scenarioId, g.customScenario) { g.electoralRule() }
     var mapMode by remember { mutableStateOf("geo") }
@@ -119,7 +122,10 @@ fun GameScreen(session: GameSession) {
                     projection = projection,
                     abbrToStateId = abbrToStateId,
                     selectedAbbr = selectedAbbr,
-                    onSelect = { id, _ -> session.select(id) },
+                    onSelect = { id, _ ->
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        session.select(id)
+                    },
                 )
             } else {
                 TileMap(projection = projection, abbrToStateId = abbrToStateId, selectedAbbr = selectedAbbr,
@@ -152,7 +158,10 @@ fun GameScreen(session: GameSession) {
         }
       }
       ActionBar {
-          PrimaryButton("End week · ${g.queuedActions.size} planned", { requestEndWeek() }, Modifier.weight(1f))
+          PrimaryButton("End week · ${g.queuedActions.size} planned", {
+              haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+              requestEndWeek()
+          }, Modifier.weight(1f))
       }
     }
 
