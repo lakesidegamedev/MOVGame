@@ -6,6 +6,8 @@ const SHORTCUTS: { keys: string; does: string }[] = [
   { keys: "Enter / Space", does: "End the week" },
   { keys: "Esc", does: "Close the open window" },
   { keys: "1-9", does: "Pick an action type" },
+  { keys: "B", does: "Cycle closest battlegrounds" },
+  { keys: "Cmd/Ctrl+Z", does: "Undo last action or week" },
   { keys: "?", does: "Show this list" },
 ];
 

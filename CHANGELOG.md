@@ -11,8 +11,16 @@ Every pull request that changes the game, the apps, content or tooling adds its 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-19
+
 ### Added
 
+- Electoral Atlas & Curated Playlists on the web and desktop landing page: tracks completed races, wins, best margins, and country progress across all 14 countries and 131 elections locally, plus three starter playlists (Razor-Thin Upsets, Coalition Puzzles, Historic Comebacks).
+- Warmer broadcast-desk sound cues (with new move-queued and combo-bonus chimes) kept in sync across web, desktop, and native bundles, plus native haptic feedback on iPhone, iPad, and Android when selecting states, queueing moves, ending a week, and seeing results.
+- Interactive plan bonus hints: the Week Plan strip now highlights combos that are set up and ready to complete on a later day, not just already unlocked ones.
+- Every election carries an era-specific broadcast profile (Print & Radio through Digital & Social) shown on campaign results.
+- Keyboard shortcuts on PC now include `B` to cycle through the closest battlegrounds and `Cmd/Ctrl+Z` to undo the last queued move or week.
+- The U.S. geographic map now displays state abbreviations and electoral vote counts (with clean Atlantic-side callouts for compact Northeast and Mid-Atlantic states), candidate stop pins, an animated travel arc when a rally is queued, and three live map lenses: Projection, Close (dims safe states so battlegrounds pop), and Plan (shows queued-action highlights and live projected point swings alongside an EV swing summary strip).
 - The iPhone, iPad and Android apps show leader photos and party logos, as the web game does: on
   the setup screen, the campaign desk, the standings, the results and election night. Leaders
   without a freely licensed photo show their initials, and parties without a logo keep their
@@ -65,6 +73,10 @@ Every pull request that changes the game, the apps, content or tooling adds its 
 
 ### Changed
 
+- The web, desktop, iPhone, iPad, and Android games now open on the geographic electoral map by default, with the EV/seat tile view kept as a toggle. Android now renders the shared U.S. state outlines natively offline.
+- On the web game's U.S. map, geographic states highlight battlegrounds and brighten on hover with lean tooltips, and square EV tiles switch automatically between dark and light text based on fill brightness for readability. The scoreboard tossup label and compact phone campaign header no longer clip or crowd the top of the screen.
+- On iPhone and iPad, the Daily Challenge briefing hides the raw editable seed and presents a clear daily card with a "Start today's race" button; Undo week uses a styled button across U.S. and World modes; Settings places the volume percentage beside the slider and tints controls with the game accent; Analysis, Replay, and Saved campaigns drop duplicate in-page titles; and end-of-game regional totals use singular/plural unit wording.
+- Native Lakeside sign-in now passes `brand=mov` to the broker and replaces the game-specific Google sign-in fallback wording with neutral Lakeside account copy.
 - Three Indian parties, the Samajwadi Party, the Biju Janata Dal and the YSR Congress Party, show
   their colour instead of a logo: the copies of their logos on Wikimedia Commons do not carry a
   licence we can rely on.

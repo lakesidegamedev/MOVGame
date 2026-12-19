@@ -46,7 +46,7 @@ struct GameView: View {
     @ObservedObject var session: GameSession
     let onAsk: () -> Void
     @State private var selectedStateId: String? = nil
-    @State private var mapMode = "tiles"
+    @State private var mapMode = "geographic"
     @State private var deskSection: DeskSection = .map
     @StateObject private var draft = PlannerDraft()
 
@@ -98,7 +98,16 @@ struct GameView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    Button("Undo", action: session.undo).disabled(!session.canUndo())
+                    Button(action: session.undo) {
+                        Label("Undo week", systemImage: "arrow.uturn.backward")
+                            .font(.caption.bold())
+                            .foregroundStyle(session.canUndo() ? .white : CampaignStyle.muted)
+                            .padding(.horizontal, 12).padding(.vertical, 8)
+                            .background(CampaignStyle.card, in: Capsule())
+                            .overlay(Capsule().strokeBorder(Color.white.opacity(session.canUndo() ? 0.18 : 0.06), lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!session.canUndo())
                     if deskSection == .map {
                     VStack(spacing: 7) {
                         // The two tickets: photo and party logo beside each count.
@@ -174,8 +183,8 @@ struct GameView: View {
                             Text("ELECTORAL MAP").font(.caption.bold()).tracking(1.5).foregroundStyle(CampaignStyle.gold)
                             Spacer()
                             Picker("Map style", selection: $mapMode) {
-                                Text("EV tiles").tag("tiles")
                                 Text("Geographic").tag("geographic")
+                                Text("EV tiles").tag("tiles")
                             }.pickerStyle(.segmented).frame(width: 190)
                         }
                         Group {

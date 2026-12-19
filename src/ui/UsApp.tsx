@@ -194,11 +194,28 @@ function GameScreen({ onHome }: { onHome: () => void }) {
     if (isMobile && selectedStateId) return selectState(null);
   };
 
+  const cycleBattleground = () => {
+    if (!live) return;
+    const bgs = [...live.contests]
+      .filter((c) => {
+        const st = game.states.find((s) => s.id === c.stateId);
+        return st && st.blocs.length > 0;
+      })
+      .sort((a, b) => Math.abs(a.demShare - 0.5) - Math.abs(b.demShare - 0.5))
+      .slice(0, 8);
+    if (bgs.length === 0) return;
+    const idx = bgs.findIndex((c) => c.stateId === selectedStateId);
+    const next = bgs[(idx + 1) % bgs.length];
+    selectState(next.stateId);
+  };
+
   useHotkeys({
     onEndTurn: !anyModalOpen ? handleEndTurn : undefined,
     onEscape: anyModalOpen ? closeTopModal : undefined,
     onPickAction: !anyModalOpen ? (i) => window.dispatchEvent(new CustomEvent("hotkey-pick-action", { detail: i })) : undefined,
     onHelp: () => setSettingsOpen((v) => !v),
+    onUndo: !anyModalOpen && (canUndoWeek || plannedActions > 0) ? handleUndo : undefined,
+    onNextBattleground: !anyModalOpen ? cycleBattleground : undefined,
   });
 
   const remaining = res.maxActions - plannedActions;

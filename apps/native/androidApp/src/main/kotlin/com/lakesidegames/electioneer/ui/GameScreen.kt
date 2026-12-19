@@ -14,6 +14,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.lakesidegames.electioneer.engine.CandidateId
@@ -30,8 +32,10 @@ fun GameScreen(session: GameSession) {
     val eventResult by session.eventResult.collectAsState()
     val recap by session.recap.collectAsState()
     val g = game.state ?: return
+    val haptics = LocalHapticFeedback.current
     // Older elections have smaller colleges (531 votes, 266 to win in 1932).
     val college = remember(g.scenarioId, g.customScenario) { g.electoralRule() }
+    var mapMode by remember { mutableStateOf("geo") }
     var confirmEmptyWeek by remember { mutableStateOf(false) }
     fun requestEndWeek() { if (pending == null && recap == null) { if (g.queuedActions.isEmpty()) confirmEmptyWeek = true else session.endTurn() } }
     var lastShortcut by remember { mutableIntStateOf(session.shortcutSequence) }
@@ -101,19 +105,37 @@ fun GameScreen(session: GameSession) {
         }
         MovCard(tight = true) {
             CardHead("Electoral map") {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MovSpace.s1)) {
-                    PartySwatch(Mov.Dem, size = 10.dp); Text(dem.shortName, color = Mov.Text3, style = MaterialTheme.typography.labelMedium)
-                    PartySwatch(Mov.Tossup, size = 10.dp); Text("Tossup", color = Mov.Text3, style = MaterialTheme.typography.labelMedium)
-                    PartySwatch(Mov.Gop, size = 10.dp); Text(rep.shortName, color = Mov.Text3, style = MaterialTheme.typography.labelMedium)
-                }
+                Segmented(
+                    options = listOf("geo" to "Geo", "tiles" to "Tiles"),
+                    selected = mapMode,
+                    onSelect = { mapMode = it },
+                    label = "Map view",
+                )
             }
-            TileMap(projection = projection, abbrToStateId = abbrToStateId, selectedAbbr = selectedAbbr,
-                onSelect = { id, _ -> session.select(id) },
-                describe = { id ->
-                    val state = g.states.first { it.id == id }
-                    val contest = projection?.contests?.firstOrNull { it.stateId == id }
-                    "${state.name}, ${state.electoralVotes} electoral votes, ${contest?.let { leanText(it.lean, it.demShare) } ?: "no projection"}"
-                })
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MovSpace.s2)) {
+                PartySwatch(Mov.Dem, size = 10.dp); Text(dem.shortName, color = Mov.Text3, style = MaterialTheme.typography.labelMedium)
+                PartySwatch(Mov.Tossup, size = 10.dp); Text("Tossup", color = Mov.Text3, style = MaterialTheme.typography.labelMedium)
+                PartySwatch(Mov.Gop, size = 10.dp); Text(rep.shortName, color = Mov.Text3, style = MaterialTheme.typography.labelMedium)
+            }
+            if (mapMode == "geo") {
+                GeoUsMap(
+                    projection = projection,
+                    abbrToStateId = abbrToStateId,
+                    selectedAbbr = selectedAbbr,
+                    onSelect = { id, _ ->
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        session.select(id)
+                    },
+                )
+            } else {
+                TileMap(projection = projection, abbrToStateId = abbrToStateId, selectedAbbr = selectedAbbr,
+                    onSelect = { id, _ -> session.select(id) },
+                    describe = { id ->
+                        val state = g.states.first { it.id == id }
+                        val contest = projection?.contests?.firstOrNull { it.stateId == id }
+                        "${state.name}, ${state.electoralVotes} electoral votes, ${contest?.let { leanText(it.lean, it.demShare) } ?: "no projection"}"
+                    })
+            }
             if (selectedState != null && selectedContest != null) Inset {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(selectedState.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = Mov.Text1)
@@ -136,7 +158,10 @@ fun GameScreen(session: GameSession) {
         }
       }
       ActionBar {
-          PrimaryButton("End week · ${g.queuedActions.size} planned", { requestEndWeek() }, Modifier.weight(1f))
+          PrimaryButton("End week · ${g.queuedActions.size} planned", {
+              haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+              requestEndWeek()
+          }, Modifier.weight(1f))
       }
     }
 

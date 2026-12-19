@@ -97,7 +97,6 @@ struct CampaignSavesView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("SAVED CAMPAIGNS").font(.title2.bold()).foregroundStyle(CampaignStyle.gold)
                 Text("Local saves work offline. When signed in, U.S. autosaves and named saves sync with the web. Conflicting cloud saves need your choice.").font(.caption)
                 TextField("Save name", text: $name)
                 Button("Save current campaign") { if session.saveNamed(name: name) { name = "" } }

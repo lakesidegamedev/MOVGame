@@ -103,6 +103,6 @@ class NativeAccountProgressTest {
         assertFalse(NativeLakesideLogin.isGoogleSignIn(null, "/api/auth/google/login"))
         val line = NativeLakesideLogin.GOOGLE_UNAVAILABLE
         assertFalse('\n' in line)
-        listOf("lakesidegames.net", "Apple", "Discord", "A House Divided").forEach { assertTrue(it in line, it) }
+        listOf("lakesidegames.net", "Apple", "Discord", "Lakeside").forEach { assertTrue(it in line, it) }
     }
 }

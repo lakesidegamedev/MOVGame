@@ -504,9 +504,20 @@ struct NativeElectionBriefing: View {
                         .pickerStyle(.segmented)
                         Text(nativeDifficultyBlurb(difficulty)).font(.caption).foregroundStyle(CampaignStyle.muted)
                             .fixedSize(horizontal: false, vertical: true)
-                        TextField("Campaign seed", text: $seed).textFieldStyle(.roundedBorder)
-                            .textInputAutocapitalization(.never).autocorrectionDisabled()
-                        Text("Use the same seed to replay the same campaign").font(.caption).foregroundStyle(CampaignStyle.muted)
+                        if let dailySeed = pick.seed, dailySeed.hasPrefix("daily-") {
+                            let dailyDate = String(dailySeed.dropFirst("daily-".count))
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("DAILY CHALLENGE · \(dailyDate)").font(.caption.bold()).tracking(1).foregroundStyle(CampaignStyle.gold)
+                                Text("Everyone plays this same race, side, and event deck today.")
+                                    .font(.caption).foregroundStyle(CampaignStyle.muted)
+                            }
+                            .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(CampaignStyle.card, in: RoundedRectangle(cornerRadius: 12))
+                        } else {
+                            TextField("Campaign seed", text: $seed).textFieldStyle(.roundedBorder)
+                                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                            Text("Use the same seed to replay the same campaign").font(.caption).foregroundStyle(CampaignStyle.muted)
+                        }
                     } else {
                         Text("You choose the ticket, running mate and advisers on the next screen.")
                             .font(.subheadline).foregroundStyle(CampaignStyle.muted)
@@ -517,7 +528,7 @@ struct NativeElectionBriefing: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Button(action: launch) {
-                Text(locked != nil ? "Unlock with \(nativePackName(locked))" : isUS ? "Choose your presidential ticket" : canLaunch ? "Launch campaign" : "Choose a party")
+                Text(locked != nil ? "Unlock with \(nativePackName(locked))" : isUS ? "Choose your presidential ticket" : pick.seed?.hasPrefix("daily-") == true ? "Start today's race" : canLaunch ? "Launch campaign" : "Choose a party")
                     .font(.headline).multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity).padding(16)
             }
@@ -668,12 +679,23 @@ struct NativeWorldCampaign: View {
                     Text(game.goalText()).font(.subheadline).foregroundStyle(CampaignStyle.muted)
                     if let reach = game.regionalReach(), let me = game.standings().first(where: { $0.partyId == game.playerParty() }) {
                         if game.isOver() {
-                            Text("\(me.name): \(me.units) \(game.unitName()) against \(reach.historical) in the real election")
+                            Text("\(me.name): \(nativeUnits(Int(me.units), game.unitName())) against \(reach.historical) in the real election")
                                 .font(.headline).foregroundStyle(me.units > reach.historical ? Color(red: 0.37, green: 0.80, blue: 0.55) : me.units == reach.historical ? .white : CampaignStyle.coral)
                         }
                         NativeRegionalPartyNote(party: me.name, reach: reach, unitName: game.unitName())
                     }
-                    if !game.isOver() { Button("Undo week", action: session.undo).disabled(!session.canUndo()) }
+                    if !game.isOver() {
+                        Button(action: session.undo) {
+                            Label("Undo week", systemImage: "arrow.uturn.backward")
+                                .font(.caption.bold())
+                                .foregroundStyle(session.canUndo() ? .white : CampaignStyle.muted)
+                                .padding(.horizontal, 12).padding(.vertical, 8)
+                                .background(CampaignStyle.card, in: Capsule())
+                                .overlay(Capsule().strokeBorder(Color.white.opacity(session.canUndo() ? 0.18 : 0.06), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!session.canUndo())
+                    }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(game.isOver() ? game.outcome() : "Projected standings").font(.headline)
                         NativeStandingRows(rows: game.standings(), units: game.unitName(), logo: { game.logo(partyId: $0) })

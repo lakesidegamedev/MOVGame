@@ -13,6 +13,8 @@ import { computeScoreFromFacts, usOpponentEvMargin, usScoreFacts } from "@engine
 import { checkAchievements, recordLocalAchievements } from "@engine/achievements";
 import { api } from "@lib/api";
 import { sfx } from "@lib/sfx";
+import { useAtlasStore } from "@store/atlasStore";
+import { eraFlavorForYear } from "@content/eraFlavor";
 import { EvBar } from "./EvBar";
 import { StatsScreen } from "./StatsScreen";
 import { WhyReport } from "./WhyReport";
@@ -77,6 +79,20 @@ export function ResultsScreen() {
 
   const winnerName = result.winner === "tie" ? `No one: ${noMajorityTally(result.electoralVotes)}` : cands[result.winner].name;
   const playerWon = result.winner === game.playerCandidate;
+
+  // Record completed US campaign in the local Electoral Atlas.
+  useEffect(() => {
+    if (!done || !game.scenarioId || isCustomScenarioId(game.scenarioId)) return;
+    const playerPop = game.playerCandidate === "dem" ? popMarginPts : -popMarginPts;
+    useAtlasStore.getState().recordResult({
+      scenarioId: `us-${game.scenarioId}`,
+      country: "US",
+      won: playerWon,
+      marginPts: Number(playerPop.toFixed(1)),
+      difficulty,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   // The win/lose sting plays once the state-by-state calls have all landed.
   useEffect(() => {
@@ -151,9 +167,7 @@ export function ResultsScreen() {
               ? `${college.majority} to win · ${tossupEV} EV still out`
               : result.winner === "tie"
                 ? `Neither ticket reached ${college.majority}. The House decides.`
-                : playerWon
-                  ? "You won the campaign."
-                  : "You came up short."
+                : `${playerWon ? "You won the campaign." : "You came up short."}${year ? ` · ${eraFlavorForYear(year).label}` : ""}`
           }
           subheadTone={!done ? "neutral" : result.winner === "tie" ? "neutral" : playerWon ? "win" : "loss"}
           counterValue={done ? winnerEv : Math.max(demEV, repEV)}

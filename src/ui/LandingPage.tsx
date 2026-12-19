@@ -30,6 +30,8 @@ import { useSavesStore } from "@store/savesStore";
 import { sessionGame } from "@store/sessions";
 import type { GameState } from "@engine/types";
 import { listResumableCampaigns, type ResumeTarget } from "@persistence/resume";
+import { useState } from "react";
+import { AtlasModal } from "@ui/AtlasModal";
 
 // "the UK, Canada, ..., and Japan": every registered country after the US.
 function otherCountriesList(): string {
@@ -267,6 +269,7 @@ export function LandingPage({ onGo, onResume }: { onGo: (dest: LandingDestinatio
   const unlocked = useAuthStore((s) => s.unlocked);
   const openStore = useStoreNav((s) => s.openStore);
   const packPrices = usePackPrices();
+  const [atlasOpen, setAtlasOpen] = useState(false);
   const fa = useFreeAccess();
   const freeLine = fa.untilLine.replace(/^Free/, "free");
 
@@ -295,6 +298,9 @@ export function LandingPage({ onGo, onResume }: { onGo: (dest: LandingDestinatio
           <span className="row" style={{ gap: 6 }}>
             <button className="ghost small" onClick={() => openStore()}>
               <ShoppingBag size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />Store
+            </button>
+            <button className="ghost small" onClick={() => setAtlasOpen(true)}>
+              <Globe2 size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />Atlas
             </button>
             <button className="ghost small" onClick={() => onGo({ kind: "leaderboard" })}>
               <Trophy size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />Leaderboard
@@ -516,6 +522,12 @@ export function LandingPage({ onGo, onResume }: { onGo: (dest: LandingDestinatio
           <span>Country photos: Wikimedia Commons / public domain</span>
         </div>
       </div>
+      {atlasOpen && (
+        <AtlasModal
+          onClose={() => setAtlasOpen(false)}
+          onSelectScenario={(s) => (canPlay(s.scenarioId) ? play(s) : locked(s))}
+        />
+      )}
     </div>
   );
 }

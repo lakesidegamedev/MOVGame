@@ -73,7 +73,7 @@ class NativeLakesideLogin(private val nonce: String) {
     companion object {
         /** Shown in place of Google's page when a player picks Google inside the app. */
         const val GOOGLE_UNAVAILABLE = "Google sign-in works only on the web: sign in at lakesidegames.net, " +
-            "or use Apple, Discord or A House Divided here."
+            "or use Apple, Discord or your Lakeside account here."
 
         /**
          * Google refuses its sign-in inside embedded app browsers, so the apps stop
@@ -90,7 +90,7 @@ class NativeLakesideLogin(private val nonce: String) {
         }
     }
 
-    fun startUrl(): String = "https://sim.ahousedividedgame.com/api/lakeside/login?return=" +
+    fun startUrl(): String = "https://sim.ahousedividedgame.com/api/lakeside/login?brand=mov&return=" +
         "https%3A%2F%2Fsim.ahousedividedgame.com%2Fnative-login%3Fstate%3D$nonce"
 
     fun allows(scheme: String?, host: String?, port: Int): Boolean = scheme == "https" &&

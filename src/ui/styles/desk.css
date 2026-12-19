@@ -95,6 +95,7 @@
 .evbar-tossup-label {
   font-size: var(--fs-2xs); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-label);
   color: var(--text-3); text-align: center; font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .evbar .track {
   position: relative; flex: 1; width: 100%; height: 24px; border-radius: var(--radius-sm); overflow: hidden; display: flex;
@@ -174,10 +175,31 @@
 .splitgroup .tile { width: 40px; aspect-ratio: 1; font-size: var(--fs-2xs); }
 
 .geo-map { width: 100%; height: auto; max-height: calc(100vh - 240px); min-height: 220px; display: block; }
-.geo-map path { transition: fill var(--dur-bar) var(--ease); }
-.geo-map g:focus-visible { outline: none; }
-.geo-map g:focus-visible path { stroke: var(--info); stroke-width: 2.5; }
-.geo-selected { filter: drop-shadow(0 0 4px var(--warning)); }
+.geo-map path { transition: fill var(--dur-bar) var(--ease), stroke var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease); }
+.geo-map .geo-state:hover path { filter: brightness(1.12); stroke: var(--text-1); stroke-width: 1.8; }
+.geo-map .geo-state:focus-visible { outline: none; }
+.geo-map .geo-state:focus-visible path { stroke: var(--info); stroke-width: 2.6; }
+.geo-selected { filter: drop-shadow(0 0 5px var(--warning)); }
+.geo-selected:hover path { stroke: var(--warning); stroke-width: 2.6; }
+.geo-bg path { stroke-dasharray: none; }
+.geo-label-abbr, .geo-label-sub { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.geo-travel-arc { animation: ahd-arc-dash 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .geo-travel-arc { animation: none; } }
+@keyframes ahd-arc-dash { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+.map-controls-group { display: flex; align-items: center; gap: var(--space-1-5); flex-wrap: wrap; }
+.map-plan-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap;
+  padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-md);
+  background: var(--surface-sunken); border: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs); color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+.map-plan-strip .up { color: var(--positive); font-weight: var(--fw-bold); }
+.map-plan-strip .down { color: var(--negative); font-weight: var(--fw-bold); }
+.tile.tile-dim { opacity: 0.45; }
+.tile.tile-planned { box-shadow: inset 0 0 0 2px var(--positive); }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; }
+.legend-dot.dem { background: var(--dem-bright); }
+.legend-dot.rep { background: var(--gop-bright); margin-left: -3px; }
 
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-1-5) var(--space-3); align-items: center; font-size: var(--fs-xs); color: var(--text-3); }
 .legend .bar { height: 8px; width: 110px; border-radius: var(--radius-xs); background: var(--grad-spectrum); }
@@ -304,6 +326,7 @@
   transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
 .plan-bonus strong { color: inherit; font-variant-numeric: tabular-nums; }
 .plan-bonus.active { color: var(--positive); border-color: var(--positive-edge); background: var(--positive-soft); }
+.plan-bonus.primed { color: var(--warning); border-color: var(--warning-edge); background: var(--warning-soft); }
 
 .queue { display: flex; flex-direction: column; gap: var(--space-1-5); }
 .qitem { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); font-size: var(--fs-sm);
@@ -360,11 +383,12 @@
   /* Phone: the header scrolls with the page; Undo and End week live in a
      bottom action bar within thumb reach. */
   .desk-header { position: static; box-shadow: none; }
-  .desk-bar { padding: var(--space-2-5) var(--space-3) var(--space-2); gap: var(--space-2); flex-wrap: wrap; min-height: 0; }
+  .desk-bar { padding: var(--space-2) var(--space-3) var(--space-1-5); gap: var(--space-1-5) var(--space-2); flex-wrap: wrap; min-height: 0; }
   .desk-id .mark { display: none; }
   .desk-id { flex: 1 1 100%; }
+  .desk-brand { display: none; }
   .desk-kicker { font-size: 9px; }
-  .desk-context { font-size: var(--fs-sm); white-space: normal; }
+  .desk-context { font-size: var(--fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .desk-score { order: 3; flex: 1 1 100%; min-width: 0; }
   .desk-metrics { order: 4; flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
   .desk-metric { align-items: flex-start; }
