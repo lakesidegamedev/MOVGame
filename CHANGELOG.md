@@ -11,6 +11,14 @@ Every pull request that changes the game, the apps, content or tooling adds its 
 
 ## [Unreleased]
 
+### Added
+
+- Interactive historical decisions replace key passive one-line story beats in Germany (2025, 2021) and France (2022), with all native content bundles and cross-platform replay/editor parity vectors regenerated together.
+
+### Changed
+
+- The campaign API server now binds explicitly to `HOST` (defaulting to `127.0.0.1`) instead of all interfaces, and forwards `brand=mov` to the shared Lakeside sign-in broker when requested.
+
 ## [2.1.0] - 2026-12-19
 
 ### Added
