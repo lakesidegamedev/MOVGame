@@ -11,6 +11,8 @@ Every pull request that changes the game, the apps, content or tooling adds its 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-19
+
 ### Added
 
 - Electoral Atlas & Curated Playlists on the web and desktop landing page: tracks completed races, wins, best margins, and country progress across all 14 countries and 131 elections locally, plus three starter playlists (Razor-Thin Upsets, Coalition Puzzles, Historic Comebacks).

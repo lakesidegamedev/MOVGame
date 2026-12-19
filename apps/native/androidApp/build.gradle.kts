@@ -41,7 +41,7 @@ android {
         // uploaded yet; major * 1,000,000 + minor * 1,000 + patch keeps it rising
         // with the version and matches the code the Tauri Android shell derives.
         versionCode = versionCodeOverride ?: 2_000_000
-        versionName = "2.0.0"
+        versionName = "2.1.0"
         // Empty unless the build supplies MOV_SENTRY_DSN; then crash reports are on.
         buildConfigField("String", "SENTRY_DSN", sentryDsn.get().asBuildConfigString())
         buildConfigField("String", "BUILD_COMMIT", buildCommit.get().asBuildConfigString())
