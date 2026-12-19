@@ -13,6 +13,7 @@ Every pull request that changes the game, the apps, content or tooling adds its 
 
 ### Added
 
+- The U.S. geographic map now displays state abbreviations and electoral vote counts (with clean Atlantic-side callouts for compact Northeast and Mid-Atlantic states), candidate stop pins, an animated travel arc when a rally is queued, and three live map lenses: Projection, Close (dims safe states so battlegrounds pop), and Plan (shows queued-action highlights and live projected point swings alongside an EV swing summary strip).
 - The iPhone, iPad and Android apps show leader photos and party logos, as the web game does: on
   the setup screen, the campaign desk, the standings, the results and election night. Leaders
   without a freely licensed photo show their initials, and parties without a logo keep their

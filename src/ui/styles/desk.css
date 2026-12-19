@@ -182,6 +182,24 @@
 .geo-selected { filter: drop-shadow(0 0 5px var(--warning)); }
 .geo-selected:hover path { stroke: var(--warning); stroke-width: 2.6; }
 .geo-bg path { stroke-dasharray: none; }
+.geo-label-abbr, .geo-label-sub { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.geo-travel-arc { animation: ahd-arc-dash 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .geo-travel-arc { animation: none; } }
+@keyframes ahd-arc-dash { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+.map-controls-group { display: flex; align-items: center; gap: var(--space-1-5); flex-wrap: wrap; }
+.map-plan-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap;
+  padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-md);
+  background: var(--surface-sunken); border: 1px solid var(--border-subtle);
+  font-size: var(--fs-xs); color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+.map-plan-strip .up { color: var(--positive); font-weight: var(--fw-bold); }
+.map-plan-strip .down { color: var(--negative); font-weight: var(--fw-bold); }
+.tile.tile-dim { opacity: 0.45; }
+.tile.tile-planned { box-shadow: inset 0 0 0 2px var(--positive); }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; }
+.legend-dot.dem { background: var(--dem-bright); }
+.legend-dot.rep { background: var(--gop-bright); margin-left: -3px; }
 
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-1-5) var(--space-3); align-items: center; font-size: var(--fs-xs); color: var(--text-3); }
 .legend .bar { height: 8px; width: 110px; border-radius: var(--radius-xs); background: var(--grad-spectrum); }
