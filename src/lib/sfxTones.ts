@@ -34,14 +34,14 @@ export const SOUND_CUES: Record<string, Tone[]> = {
     { freq: 587.33, duration: 0.12, delay: 0.1, type: "triangle", gain: 0.15 },
   ],
   win: [
-    { freq: 523.25, duration: 0.16, delay: 0, type: "triangle", gain: 0.2 },
-    { freq: 659.25, duration: 0.16, delay: 0.11, type: "triangle", gain: 0.2 },
-    { freq: 783.99, duration: 0.2, delay: 0.22, type: "triangle", gain: 0.21 },
-    { freq: 1046.5, duration: 0.34, delay: 0.34, type: "sine", gain: 0.18 },
+    { freq: 523.25, duration: 0.14, delay: 0, type: "triangle", gain: 0.2 },
+    { freq: 659.25, duration: 0.14, delay: 0.09, type: "triangle", gain: 0.2 },
+    { freq: 783.99, duration: 0.16, delay: 0.18, type: "triangle", gain: 0.21 },
+    { freq: 1046.5, duration: 0.26, delay: 0.27, type: "sine", gain: 0.18 },
   ],
   lose: [
-    { freq: 392, duration: 0.2, delay: 0, type: "triangle", gain: 0.16 },
-    { freq: 349.23, duration: 0.22, delay: 0.15, type: "triangle", gain: 0.14 },
-    { freq: 293.66, duration: 0.34, delay: 0.3, type: "sine", gain: 0.15 },
+    { freq: 392, duration: 0.16, delay: 0, type: "triangle", gain: 0.16 },
+    { freq: 349.23, duration: 0.18, delay: 0.12, type: "triangle", gain: 0.14 },
+    { freq: 293.66, duration: 0.26, delay: 0.24, type: "sine", gain: 0.15 },
   ],
 };
