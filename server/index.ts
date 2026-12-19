@@ -93,6 +93,7 @@ if (existsSync(DIST)) {
 
 getDb();
 
-app.listen(PORT, () => {
-  console.log(`[campaign-server] listening on :${PORT}`);
+const HOST = process.env.HOST ?? "127.0.0.1";
+app.listen(PORT, HOST, () => {
+  console.log(`[campaign-server] listening on ${HOST}:${PORT}`);
 });

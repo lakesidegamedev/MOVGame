@@ -152,8 +152,33 @@ export const GERMANY: CountryBundle = {
       events: [
         { id: "musk_weidel_stream", headline: "Musk endorses the AfD and livestreams with Weidel. The base roars, the centre recoils", role: "any", party: "afd", weight: 3, appeal: -0.02, momentum: 9, turn: 0 },
         { id: "aschaffenburg", headline: "The Aschaffenburg attack reignites the migration debate, and {party} owns the week", role: "any", party: "afd", weight: 3, appeal: 0.03, momentum: 8, turn: 1 },
-        { id: "migrationsantrag", headline: "Merz's migration motion passes with AfD votes, and the hardline base rallies to {party}", role: "any", party: "cdu", weight: 3, appeal: 0.03, momentum: 7, turn: 2 },
-        { id: "brandmauer_beben", headline: "Hundreds of thousands march against the firewall breach. Merkel rebukes Merz, and the centre flinches from {party}", role: "any", party: "cdu", weight: 3, appeal: -0.035, momentum: -8, turn: 3 },
+        {
+          id: "migrationsantrag",
+          headline: "Merz's migration motion passes with AfD votes, triggering a nationwide firewall clash",
+          role: "player",
+          party: "cdu",
+          weight: 3,
+          turn: 2,
+          prompt: "The Bundestag vote dominates every front page and talk show. How does your campaign frame the firewall breach?",
+          choices: [
+            { id: "defend_course", text: "Own the vote: argue voters want results over procedure", resultText: "Your hardline flank rallies behind you, while centrist papers warn of a broken taboo.", appeal: 0.025, momentum: 8, rivalAppeal: -0.01 },
+            { id: "reassure_centre", text: "Reaffirm the Brandmauer: no coalition, no deals", resultText: "Moderate voters exhale a little, though critics say you want it both ways.", appeal: 0.01, momentum: 3 },
+            { id: "pivot_economy", text: "Pivot hard to jobs, energy, and recession fears", resultText: "You steer the microphones back to household wallets, blunting the backlash.", appeal: 0.015, momentum: 5, rivalAppeal: -0.015 },
+          ],
+        },
+        {
+          id: "brandmauer_beben",
+          headline: "Hundreds of thousands march in the streets against cooperation with the far right",
+          role: "player",
+          weight: 3,
+          turn: 3,
+          prompt: "Massive protests fill Berlin, Munich, and Hamburg. Merkel weighs in from the sidelines. What is your message tonight?",
+          choices: [
+            { id: "join_chorus", text: "Stand firmly with the demonstrators and defend democratic norms", resultText: "Urban and younger voters surge with energy; rural skeptics tune out.", appeal: 0.025, momentum: 9, rivalAppeal: -0.015 },
+            { id: "appeal_calm", text: "Call for calm, debate, and respect for voters across the divide", resultText: "A steady, institutional tone holds the middle without catching fire.", appeal: 0.01, momentum: 3 },
+            { id: "counter_protest", text: "Dismiss the protests as out-of-touch establishment theater", resultText: "Your base loves the defiance; undecided suburban voters recoil.", appeal: -0.01, momentum: 4, rivalAppeal: -0.01 },
+          ],
+        },
         { id: "tv_duell_kanzler", headline: "{party}'s chancellor candidate takes the TV-Duell on points", role: "any", weight: 3, appeal: 0.03, momentum: 10, turn: 4 },
         { id: "vw_schliessungen", headline: "VW plant closures and a second year of recession put the economy minister on trial, and {party} bleeds", role: "any", party: "grn", weight: 2, appeal: -0.03, momentum: -7 },
         { id: "spd_1887", headline: "'Worst result since 1887': the doom loop tightens around {party}", role: "any", party: "spd", weight: 2, appeal: -0.03, momentum: -8 },
@@ -182,7 +207,19 @@ export const GERMANY: CountryBundle = {
       },
       // The real story beats of autumn 2021, in campaign order.
       events: [
-        { id: "flutkatastrophe_lachen", headline: "Cameras catch Laschet laughing behind the President in the flood zone, and the clip is everywhere", role: "any", party: "cdu", weight: 3, appeal: -0.04, momentum: -10, turn: 0 },
+        {
+          id: "flutkatastrophe_lachen",
+          headline: "Cameras catch a candidate laughing during a flood-zone visit, and the clip goes viral",
+          role: "player",
+          weight: 3,
+          turn: 0,
+          prompt: "The image runs on every bulletin before sunset. How does your war room respond to the crisis moment?",
+          choices: [
+            { id: "rapid_empathy", text: "Cancel campaign stops and visit recovery crews without cameras", resultText: "The quiet reset earns reluctant credit with grieving communities.", appeal: 0.02, momentum: 6, rivalAppeal: -0.015 },
+            { id: "press_contrast", text: "Turn the episode into a question of steadiness and judgment", resultText: "The contrast bites hard with undecided seniors across the west.", appeal: 0.025, momentum: 8, rivalAppeal: -0.02 },
+            { id: "stay_policy", text: "Stick strictly to flood infrastructure and climate policy", resultText: "Serious voters nod along, though the talk shows keep replaying the clip.", appeal: 0.01, momentum: 3 },
+          ],
+        },
         { id: "lebenslauf_sommer", headline: "The CV-and-plagiarism summer catches up with Baerbock again", role: "any", party: "grn", weight: 3, appeal: -0.035, momentum: -8, turn: 1 },
         { id: "triell_sieger", headline: "Scholz wins the third Triell in a row. Who else?", role: "any", party: "spd", weight: 3, appeal: 0.035, momentum: 10, turn: 5 },
         { id: "ampel_oder_jamaika", headline: "Ampel or Jamaika? Final-week coalition arithmetic pulls tactical voters toward {party}", role: "challenger", weight: 3, appeal: 0.025, momentum: 6, turn: 5 },

@@ -49,15 +49,21 @@ function baseUrl(): string {
 }
 
 /** Start URL for a broker bounce that returns to `path` with the same ?return=. */
-function brokerStartUrl(path: "/api/lakeside/login" | "/api/lakeside/handoff", targetReturn: string): string | null {
+function brokerStartUrl(path: "/api/lakeside/login" | "/api/lakeside/handoff", targetReturn: string, brand?: string): string | null {
   const client = getLakesideAuthClient();
   if (!client) return null;
   const callback = new URL(`${baseUrl()}${path}`);
   callback.searchParams.set("return", targetReturn);
   const ahdOrigin = lakesideAuthAhdOrigin();
-  return ahdOrigin
+  const base = ahdOrigin
     ? client.loginUrl("ahd", callback.toString(), ahdOrigin)
     : client.loginUrl("ahd", callback.toString());
+  if (brand === "mov") {
+    const out = new URL(base);
+    out.searchParams.set("brand", "mov");
+    return out.toString();
+  }
+  return base;
 }
 
 /** Redeem a lakeside-auth handoff code into a local LakesideIdentity. */
@@ -131,7 +137,8 @@ lakesideRouter.get("/api/lakeside/login", async (req, res) => {
     return res.redirect(url.toString());
   }
 
-  const start = brokerStartUrl("/api/lakeside/login", target);
+  const brand = req.query.brand === "mov" ? "mov" : undefined;
+  const start = brokerStartUrl("/api/lakeside/login", target, brand);
   if (!start) return res.redirect(AHD_LOGIN_URL);
   res.redirect(start);
 });
