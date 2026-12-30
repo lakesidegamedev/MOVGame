@@ -86,6 +86,11 @@ as the package name, desktop application identifier, entitlement game key,
 database records, backup paths, and checkout query value remain `electioneer`.
 Do not rename those without a coordinated data and deployment migration.
 
+## Contributing
+
+Bug reports and pull requests are welcome. See the
+[contributing guide](https://github.com/lakesidegamedev/.github/blob/main/CONTRIBUTING.md).
+
 ## License
 
 [PolyForm Noncommercial 1.0.0](./LICENSE.md). The source is available to read,
